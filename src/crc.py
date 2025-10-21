@@ -28,13 +28,19 @@ CRCTablesSB8_0 = [
 def ints_crc32(ints, crc=0):
     crc = ~crc & 0xFFFFFFFF
     for i in ints:
+        # print( f"i = \033[32m{chr(i)}\033[00m, crc = \033[33m{hex(crc)}\033[00m" ) # KwK
         crc = (((crc >> 8)) ^ CRCTablesSB8_0[(crc ^ i) & 0x000000FF])
+        # print( f"   crc = (((crc >> 8)) ^ CRCTablesSB8_0[(crc ^ i) & 0x000000FF]) = \033[70G{(((crc >> 8)) ^ CRCTablesSB8_0[(crc ^ i) & 0x000000FF])} \033[90G/ \033[33m{hex((((crc >> 8)) ^ CRCTablesSB8_0[(crc ^ i) & 0x000000FF]))}\033[00m \033[110G/ {bin((((crc >> 8)) ^ CRCTablesSB8_0[(crc ^ i) & 0x000000FF]))}" ) # KwK
         i >>= 8
         crc = (((crc >> 8)) ^ CRCTablesSB8_0[(crc ^ i) & 0x000000FF])
+        # print( f"   crc = (((crc >> 8)) ^ CRCTablesSB8_0[(crc ^ i) & 0x000000FF]) = \033[70G{(((crc >> 8)) ^ CRCTablesSB8_0[(crc ^ i) & 0x000000FF])} \033[90G/ \033[33m{hex((((crc >> 8)) ^ CRCTablesSB8_0[(crc ^ i) & 0x000000FF]))}\033[00m \033[110G/ {bin((((crc >> 8)) ^ CRCTablesSB8_0[(crc ^ i) & 0x000000FF]))}" ) # KwK
         i >>= 8
         crc = (((crc >> 8)) ^ CRCTablesSB8_0[(crc ^ i) & 0x000000FF])
+        # print( f"   crc = (((crc >> 8)) ^ CRCTablesSB8_0[(crc ^ i) & 0x000000FF]) = \033[70G{(((crc >> 8)) ^ CRCTablesSB8_0[(crc ^ i) & 0x000000FF])} \033[90G/ \033[33m{hex((((crc >> 8)) ^ CRCTablesSB8_0[(crc ^ i) & 0x000000FF]))}\033[00m \033[110G/ {bin((((crc >> 8)) ^ CRCTablesSB8_0[(crc ^ i) & 0x000000FF]))}" ) # KwK
         i >>= 8
         crc = (((crc >> 8)) ^ CRCTablesSB8_0[(crc ^ i) & 0x000000FF])
+        # print( f"   crc = (((crc >> 8)) ^ CRCTablesSB8_0[(crc ^ i) & 0x000000FF]) = \033[70G{(((crc >> 8)) ^ CRCTablesSB8_0[(crc ^ i) & 0x000000FF])} \033[90G/ \033[33m{hex((((crc >> 8)) ^ CRCTablesSB8_0[(crc ^ i) & 0x000000FF]))}\033[00m \033[110G/ {bin((((crc >> 8)) ^ CRCTablesSB8_0[(crc ^ i) & 0x000000FF]))}" ) # KwK
+    # print( f"\033[32m~crc & 0xFFFFFFFF\033[00m = \033[70G{~crc & 0xFFFFFFFF} \033[90G/ \033[32m{hex(~crc & 0xFFFFFFFF)}\033[00m \033[110G/ {bin(~crc & 0xFFFFFFFF)}" ) # KwK
     return ~crc & 0xFFFFFFFF
 
 #crc for utf16 strings
@@ -50,6 +56,10 @@ def ascii_crc32(string, crc=0):
 #crc for strings
 def string_crc32(string, crc=0):
     if string.isascii():
+        # # print( f"ascii_crc32(string, crc=crc) = \033[70G{ascii_crc32(string, crc=crc)} \033[90G/ \033[33m{hex( ascii_crc32(string, crc=crc) )}\033[00m \033[110G/ {bin( ascii_crc32(string, crc=crc) )}" ) # KwK
         return ascii_crc32(string, crc=crc)
     else:
+        # # print( f"utf16_crc32(string, crc=crc) = \033[70G{utf16_crc32(string, crc=crc)} \033[90G/ \033[33m{hex( utf16_crc32(string, crc=crc) )}\033[00m \033[110G/ {bin( utf16_crc32(string, crc=crc) )}" ) # KwK
         return utf16_crc32(string, crc=crc)
+
+# string_crc32(input("Enter string to be 'Optimized_CRC32'd:\n")) # KwK
