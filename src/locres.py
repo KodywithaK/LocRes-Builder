@@ -1,6 +1,7 @@
 import crc
 import cityhash
 from io_util import *
+import datetime # KwK, logpoints
 
 SUPPORTED_FORMAT = ['json', 'csv']
 LINE_FEED = '<LF>'
@@ -12,11 +13,11 @@ class KwK: # KwK, test
 
 	def __init__(self, input, LocResVersion=None, output_dir=None):
 		self.input			=	input			;	print( f'\033[31mKwK.input		=	{self.input}\033[00m' )
-		self.LocResVersion	=	LocResVersion	;	print( f'\033[33mKwK.LocResVersion	=	{self.LocResVersion}\033[00m' )
-		self.output_dir		=	output_dir		;	print( f'\033[32mKwK.output_dir		=	{self.output_dir}\033[00m' )
+		self.output_dir		=	output_dir		;	print( f'\033[33mKwK.output_dir		=	{self.output_dir}\033[00m' )
+		self.LocResVersion	=	LocResVersion	;	print( f'\033[32mKwK.LocResVersion	=	{self.LocResVersion}\033[00m' )
 		KwK.input			=	input
-		KwK.LocResVersion	=	LocResVersion
 		KwK.output_dir		=	output_dir
+		KwK.LocResVersion	=	LocResVersion
 
 class Entry:
 	def __init__(self, key, value_id, key_hash=None, value=None, value_hash=None):
@@ -193,10 +194,10 @@ class LocRes:
 	def save(self, file):
 		values = []
 		raw_values = []
+		print('\033[33mProcessing: "{}"... @ {}\033[00m'.format(file, datetime.datetime.now().strftime("%H:%M:%S"))) # KwK, logpoints
 		for n in self.namespaces:
 			n.get_values(values, raw_values)
 
-		print('Saving {}...'.format(file))
 		with open(file, 'wb') as f:
 			f.write(LocRes.MAGIC_GUID)
 			if KwK.LocResVersion != None: # KwK, KwK.LocResVersion test
@@ -215,18 +216,20 @@ class LocRes:
 			write_array(f, values, with_length=True)
 			f.seek(offset)
 			write_uint32(f,value_offset)
+		print('\033[32mSaved:      "{}"... @ {}\033[00m'.format(file, datetime.datetime.now().strftime("%H:%M:%S"))) # KwK, logpoints
 
 	def save_as_text(self, file, fmt='json'):
 		if fmt not in SUPPORTED_FORMAT:
 			raise RuntimeError('Unsupported format. ({})'.format(fmt))
 
-		print('Saving {}...'.format(file))
+		print('\033[33mProcessing: "{}"... @ {}\033[00m'.format(file, datetime.datetime.now().strftime("%H:%M:%S"))) # KwK, logpoints
 		if fmt=='json':
 			json = {ns.namespace: ns.to_json() for ns in self.namespaces}
 			save_json(file, json)
 		elif fmt=='csv':
 			csv = sum([ns.to_csv() for ns in self.namespaces], [])
 			save_csv(file, [["namespace/key", "value"]]+csv)
+		print('\033[32mSaved:      "{}"... @ {}\033[00m'.format(file, datetime.datetime.now().strftime("%H:%M:%S"))) # KwK, logpoints
 
 	def load_from_text(res_version, file, fmt='json'):
 		print('Loading {}...'.format(file))
@@ -296,7 +299,7 @@ class LocMeta:
 		return LocMeta(version, main_language, main_file, local_languages)
 
 	def save(self, file):
-		print('Saving {}...'.format(file))
+		print('\033[33mProcessing: "{}"... @ {}\033[00m'.format(file, datetime.datetime.now().strftime("%H:%M:%S"))) # KwK, logpoints
 		with open(file, 'wb') as f:
 			f.write(LocMeta.MAGIC_GUID)
 			write_uint8(f, self.version)
@@ -305,13 +308,15 @@ class LocMeta:
 			if self.version==1:
 				languages = self.local_languages+[self.main_language]
 				write_str_array(f, sorted(list(set(languages))), with_length=True)
+		print('\033[32mSaved:      "{}"... @ {}\033[00m'.format(file, datetime.datetime.now().strftime("%H:%M:%S"))) # KwK, logpoints
 
 	def save_as_text(self, file, res_version, fmt='json'):
-		print('Saving {}...'.format(file))
+		print('\033[33mProcessing: "{}"... @ {}\033[00m'.format(file, datetime.datetime.now().strftime("%H:%M:%S"))) # KwK, logpoints
 		if fmt=='json':
 			self.save_as_json(file, res_version)
 		elif fmt=='csv':
 			self.save_as_csv(file, res_version)
+		print('\033[32mSaved:      "{}"... @ {}\033[00m'.format(file, datetime.datetime.now().strftime("%H:%M:%S"))) # KwK, logpoints
 
 	def save_as_json(self, file, res_version):
 		json = {

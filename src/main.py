@@ -3,7 +3,7 @@ from locres import LocalizationResources
 from locres import KwK # KwK, test
 from io_util import compare, get_ext
 
-VERSION	=	'2025.10.20'
+VERSION	=	'2026.12.28'
 SUPPORTED_FORMAT = ['json', 'csv']
 
 def get_args():
@@ -21,11 +21,11 @@ def get_args():
 		formatter_class=argparse.RawTextHelpFormatter,
 		epilog='''-----------------------------------------------------------------------------------------------------------------------------------------------------'''
 	)
-	parser.add_argument('-i',	'--input',			required=True,				metavar='"path/to/input_dir/file"',	help=f'\033[33mDECRYPTING\033[00m:\n\t\tpath/to/input_dir/Game.locmeta\n\033[32mENCRYPTING\033[00m:\n\t\tpath/to/input_dir/locmeta.csv\n\t\tpath/to/input_dir/locmeta.json\n\n')
-	# parser.add_argument('-v',	'--LocResVersion',	required=False,				type=int,		choices=[-1,2,3],	help=f'-1	=	auto\n2	=	Optimized_CRC32,\n3	=	Optimized_CityHash64_UTF16,\n\033[34mhttps://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/Core/FTextLocalizationResourceVersion/ELocResVersion\033[00m\n\n') # Kwk, user defined {LocResVersion}
-	parser.add_argument('-v',	'--LocResVersion',	required=False,				type=int,		choices=[2,3],		help=f'2	=	Optimized_CRC32,\n3	=	Optimized_CityHash64_UTF16,\n\033[34mhttps://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/Core/FTextLocalizationResourceVersion/ELocResVersion\033[00m\n\n') # Kwk, user defined {LocResVersion}
-	parser.add_argument('-o',	'--out_dir',		default = '',				metavar='"path/to/output_dir"',		help=f'\033[33mDECRYPTING\033[00m:\n\t\tpath/to/output_dir/Game/locmeta.csv\n\t\tpath/to/output_dir/Game/{{LANGUAGE}}.csv\n\n\t\tpath/to/output_dir/Game/locmeta.json\n\t\tpath/to/output_dir/Game/{{LANGUAGE}}.json\n\033[32mENCRYPTING\033[00m:\n\t\tpath/to/output_dir/Game/Game.locmeta\n\t\tpath/to/output_dir/Game/{{LANGUAGE}}/Game.locres\n\n')
 	parser.add_argument('-f',	'--format',			default = 'json',			metavar='{csv,json}',				help='json or csv')
+	parser.add_argument('-i',	'--input',			required=True,				metavar='"path/to/input_dir/file"',	help=f'\033[33mDECRYPTING\033[00m:\n\t\tpath/to/input_dir/Game.locmeta\n\033[32mENCRYPTING\033[00m:\n\t\tpath/to/input_dir/locmeta.csv\n\t\tpath/to/input_dir/locmeta.json\n\n')
+	parser.add_argument('-o',	'--out_dir',		default = '',				metavar='"path/to/output_dir"',		help=f'\033[33mDECRYPTING\033[00m:\n\t\tpath/to/output_dir/Game/locmeta.csv\n\t\tpath/to/output_dir/Game/{{LANGUAGE}}.csv\n\n\t\tpath/to/output_dir/Game/locmeta.json\n\t\tpath/to/output_dir/Game/{{LANGUAGE}}.json\n\033[32mENCRYPTING\033[00m:\n\t\tpath/to/output_dir/Game/Game.locmeta\n\t\tpath/to/output_dir/Game/{{LANGUAGE}}/Game.locres\n\n')
+	parser.add_argument('-v',	'--LocResVersion',	required=False,				type=int,		choices=[2,3],		help=f'2	=	Optimized_CRC32,\n3	=	Optimized_CityHash64_UTF16,\n\033[34mhttps://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/Core/FTextLocalizationResourceVersion/ELocResVersion\033[00m\n\n') # KwK, user defined {LocResVersion}
+	# parser.add_argument('-v',	'--LocResVersion',	required=False,				type=int,		choices=[-1,2,3],	help=f'-1	=	auto\n2	=	Optimized_CRC32,\n3	=	Optimized_CityHash64_UTF16,\n\033[34mhttps://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/Core/FTextLocalizationResourceVersion/ELocResVersion\033[00m\n\n') # KwK, user defined {LocResVersion}
 	parser.add_argument('--test',					action='store_true',		help='Check if the script can reconstruct locres files or not.')
 	args = parser.parse_args()
 	return args

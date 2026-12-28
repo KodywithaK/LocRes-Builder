@@ -2,37 +2,36 @@
 ![packaging](https://github.com/matyalatte/LocRes-Builder/actions/workflows/main.yml/badge.svg)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-# LocRes-Builder v2025.10.20
+# LocRes-Builder v2026.12.28
+
 > [!TIP]
 > 
 > ### Usage
 > 
-> - Automatic
 >   ```cmd
->   :: usage:
->   :: main.py [-h] -i "path/to/input_dir/file" [-v {2,3}] [-o "path/to/output_dir"] [-f {csv,json}] [--test]
+>   REM :: main.py [-h] [-f {csv,json}] -i "path/to/input_dir/<FILE>" [-o "path/to/output_dir"] [-v {2,3}] [--test]
 > 
->   :: DECRYPTING to .csv -- Game.locmeta > Game.csv + {LANGUAGE}.csv
->   main.py -i "C:\path\to\input_dir\Game\Game.locmeta" -o "C:\path\to\output_dir" -f csv
+>   REM :: DECRYPTING to "C:\path\to\output_dir\<GAME>\<GAME>.csv" + "C:\path\to\output_dir\<GAME>\<LANGUAGE(S)>.csv"
+>   main.py -f csv -i "C:\path\to\input_dir\<GAME>\<GAME>.locmeta" -o "C:\path\to\output_dir"
 >   
->   :: DECRYPTING to .json -- Game.locmeta > Game.json + {LANGUAGE}.json
->   main.py -i "C:\path\to\input_dir\Game\Game.locmeta" -o "C:\path\to\output_dir" -f json
+>   REM :: DECRYPTING to "C:\path\to\output_dir\<GAME>\<GAME>.json" + "C:\path\to\output_dir\<GAME>\<LANGUAGE(S)>.json"
+>   main.py -f json -i "C:\path\to\input_dir\<GAME>\<GAME>.locmeta" -o "C:\path\to\output_dir"
 > 
->   :: ENCRYPTING -- Game.(csv|json) + {LANGUAGE}.(csv|json) > Game.locmeta + {LANGUAGE}\Game.locres
->   main.py -i "C:\path\to\input_dir\Game\locmeta.json"
->   ```
+>   REM :: ENCRYPTING to "C:\path\to\output_dir\<GAME>\<GAME>.locmeta" + "C:\path\to\output_dir\<GAME>\<LANGUAGE(S)>\<LANGUAGE(S)>.locres"
+>   main.py -i "C:\path\to\input_dir\<GAME>\locmeta.csv" -o "C:\path\to\output_dir"
+>     REM :: <LANGUAGE(S)>.locres version 2, namespaces & keys are hashed using `Optimized_CRC32`
+>     main.py -i "C:\path\to\input_dir\<GAME>\locmeta.csv" -o "C:\path\to\output_dir" -v 2
+>     REM :: <LANGUAGE(S)>.locres version 3, namespaces & keys are hashed using `Optimized_CityHash64_UTF16`
+>     main.py -i "C:\path\to\input_dir\<GAME>\locmeta.csv" -o "C:\path\to\output_dir" -v 3
 > 
-> - .locres version 2
->   - namespaces & keys are hashed using `Optimized_CRC32`
->   ```cmd
->   main.py -i "C:\path\to\input_dir\Game\locmeta.json" -v 2 -o "C:\path\to\output_dir"
+>   main.py -i "C:\path\to\input_dir\<GAME>\locmeta.json" -o "C:\path\to\output_dir"
+>     REM :: <LANGUAGE(S)>.locres version 2, namespaces & keys are hashed using `Optimized_CRC32`
+>     main.py -i "C:\path\to\input_dir\<GAME>\locmeta.json" -o "C:\path\to\output_dir" -v 2
+>     REM :: <LANGUAGE(S)>.locres version 3, namespaces & keys are hashed using `Optimized_CityHash64_UTF16`
+>     main.py -i "C:\path\to\input_dir\<GAME>\locmeta.json" -o "C:\path\to\output_dir" -v 3
+>   
 >   ```
-> 
-> - .locres version 3
->   - namespaces & keys are hashed using `Optimized_CityHash64_UTF16`
->   ```cmd
->   main.py -i "C:\path\to\input_dir\Game\locmeta.json" -v 3 -o "C:\path\to\output_dir"
->   ```
+>
 
 # LocRes-Builder ver0.1.2
 Building tool for localization resources of UE4 games
